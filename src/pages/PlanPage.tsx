@@ -5,6 +5,7 @@ import type { PlanNode } from "../util/types";
 import { keyElements } from "../assets/KeyElements";
 import Button from "../components/Button";
 import JsonDisplay from "../components/JsonDisplay";
+import ContextPieChart from "../components/ContextPieChart";
 
 interface PlanPageProps {
   plans: PlanNode[];
@@ -121,6 +122,10 @@ const PlanPage: React.FC<PlanPageProps> = ({ plans }) => {
       <Button onClick={handleBack} className="ml-14 ">
         &larr; Back
       </Button>
+      
+      {/* Add ContextPieChart for each transaction */}
+      
+
       <Card>
         <h2 className="text-2xl font-semibold mb-6">
           {plan.name} - Transactions
@@ -167,6 +172,8 @@ const PlanPage: React.FC<PlanPageProps> = ({ plans }) => {
               </Button>
             ))}
           </div>
+
+          {/* Data display area */}
           {!showJsonDisplay ? (
             <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
               {sortedAssignments.length > 0 && keyElementEntry ? (
@@ -226,6 +233,21 @@ const PlanPage: React.FC<PlanPageProps> = ({ plans }) => {
             />
           )}
         </div>
+        <div className="flex justify-center my-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {plan.trnsDetails.map((transaction, index) => (
+            <ContextPieChart 
+              key={transaction.trnsId}
+              transaction={transaction} 
+              setContextIndex={(contextIndex) => {
+                setSelectedTrnsIndex(index);
+                setSelectedContextIndex(contextIndex);
+                setShowJsonDisplay(false);
+              }}
+            />
+          ))}
+        </div>
+      </div>
       </Card>
     </div>
   );

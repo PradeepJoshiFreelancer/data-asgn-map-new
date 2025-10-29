@@ -104,7 +104,7 @@ const App: React.FC = () => {
         </div>
         <Card>
           <p className="w-full text-center text-red-500">
-            Unable to load the file, please with correct file!
+            Unable to load the file, please try with a correct file!  <br />
           </p>
           <LottieFiles src="/error.json" height={300} width={300} />
         </Card>
